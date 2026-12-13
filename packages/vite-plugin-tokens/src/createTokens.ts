@@ -1,4 +1,4 @@
-import { TokenTree } from "./TokenTree"
+import { TokenTree } from "./TokenTree.js"
 
 export function createTokens(): Builder<{}> {
   const tree = {}

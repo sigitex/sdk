@@ -1,4 +1,4 @@
-import { createTokens } from "@sigitex/vite-plugin-tokens/tokens"
+import { createTokens } from "../src/createTokens"
 
 export default createTokens()
   .define({ color: { primaryHover: "#fc0" }, spacing: { 2: "8px" } })

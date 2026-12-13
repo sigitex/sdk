@@ -1,5 +1,5 @@
 import { expect, expectTypeOf, spyOn, test } from "bun:test"
-import { createTokens } from "@sigitex/vite-plugin-tokens/tokens"
+import { createTokens } from "../src/createTokens"
 
 test("callbacks see earlier paths as CSS references at any depth", () => {
   const tree = createTokens()
