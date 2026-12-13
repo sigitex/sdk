@@ -15,7 +15,7 @@ export function createTokens(): Builder<{}> {
   return Object.defineProperty(tree, "define", { value: define }) as Builder<{}>
 }
 
-type Builder<T> = T & {
+export type Builder<T> = T & {
   define: <const Next extends TokenTree & { define?: never }>(
     input: Next | ((refs: TokenTree.References<T>) => Next),
   ) => Builder<Merge<T, Next>>
