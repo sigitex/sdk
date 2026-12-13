@@ -8,6 +8,7 @@ export class ViteApp {
   readonly root = mkdtempSync(path.join(os.tmpdir(), "vite-plugin-tokens-"))
   readonly config = {
     root: this.root,
+    cacheDir: ".vite",
     configFile: false,
     logLevel: "silent",
     plugins: [tokens()],

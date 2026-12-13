@@ -1,7 +1,7 @@
 import { statSync } from "node:fs"
 import path from "node:path"
 import { createPathsMatcher, findTsconfig, parseTsconfig } from "get-tsconfig"
-import { createIdResolver, type Environment } from "vite"
+import { createIdResolver, type Environment, type EnvironmentModuleGraph } from "vite"
 
 export type TokenSource = {
   file: string
@@ -47,5 +47,21 @@ export namespace TokenSource {
       throw new Error(`Cannot resolve 'token-source' from compilerOptions.paths in ${root}`)
     }
     return source
+  }
+
+  export function dependsOn(source: TokenSource, file: string, graph: EnvironmentModuleGraph) {
+    if (source.file === file) {
+      return true
+    }
+    const affected = new Set(graph.getModulesByFile(file))
+    for (const mod of affected) {
+      if (mod.file === source.file) {
+        return true
+      }
+      for (const parent of mod.importers) {
+        affected.add(parent)
+      }
+    }
+    return false
   }
 }
