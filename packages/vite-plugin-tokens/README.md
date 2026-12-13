@@ -13,7 +13,7 @@ bun add -d @sigitex/vite-plugin-tokens sass-embedded
 Register the plugin in `vite.config.ts`:
 
 ```ts
-import { tokens } from "@sigitex/vite-plugin-tokens"
+import tokens from "@sigitex/vite-plugin-tokens"
 import { defineConfig } from "vite"
 
 export default defineConfig({ plugins: [tokens()] })

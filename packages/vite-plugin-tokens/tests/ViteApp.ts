@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import type { InlineConfig } from "vite"
-import { tokens } from "../src/tokens"
+import tokens from "../src/tokens"
 
 export class ViteApp {
   readonly root = mkdtempSync(path.join(os.tmpdir(), "vite-plugin-tokens-"))

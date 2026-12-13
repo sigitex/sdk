@@ -7,7 +7,9 @@ import { TokenTree } from "./TokenTree.js"
 const cssId = "\0virtual:tokens.css"
 const varsId = "\0virtual:tokens"
 
-export function tokens(): Plugin {
+export { tokens }
+
+export default function tokens(): Plugin {
   let source: TokenSource
   let ssr: RunnableDevEnvironment | undefined
   let output: Promise<ReturnType<typeof TokenTree.serialize>> | undefined
